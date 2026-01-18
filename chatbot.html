@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>GK Chatbot</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #f0f2f5;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      margin: 0;
+    }
+    .chat-container {
+      width: 400px;
+      background: white;
+      border-radius: 8px;
+      box-shadow: 0 0 10px rgba(0,0,0,0.1);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+    .chat-box {
+      flex: 1;
+      padding: 15px;
+      overflow-y: auto;
+      border-bottom: 1px solid #ccc;
+    }
+    .message {
+      margin: 10px 0;
+      padding: 10px 14px;
+      border-radius: 10px;
+      max-width: 80%;
+    }
+    .user {
+      background-color: #007bff;
+      color: white;
+      align-self: flex-end;
+    }
+    .bot {
+      background-color: #e0e0e0;
+      color: #333;
+      align-self: flex-start;
+    }
+    .input-box {
+      display: flex;
+      border-top: 1px solid #ccc;
+    }
+    input {
+      flex: 1;
+      padding: 10px;
+      border: none;
+      outline: none;
+      font-size: 16px;
+    }
+    button {
+      padding: 10px 15px;
+      background-color: #007bff;
+      color: white;
+      border: none;
+      cursor: pointer;
+      font-size: 16px;
+    }
+    button:hover {
+      background-color: #0056b3;
+    }
+  </style>
+</head>
+<body>
+  <div class="chat-container">
+    <div class="chat-box" id="chatBox">
+      <div class="message bot">Hello! I'm your GK ChatBot 🤖<br>Ask me some general knowledge questions like:<br>• Who is the Prime Minister of India?<br>• What is the capital of France?<br>• Who invented the light bulb?<br>• What is the largest planet?</div>
+    </div>
+    <div class="input-box">
+      <input type="text" id="userInput" placeholder="Type your question..." />
+      <button onclick="sendMessage()">Send</button>
+    </div>
+  </div>
+
+  <script>
+    function sendMessage() {
+      const input = document.getElementById('userInput');
+      const chatBox = document.getElementById('chatBox');
+      const userMessage = input.value.trim();
+      if (userMessage === '') return;
+
+      // Show user message
+      const userDiv = document.createElement('div');
+      userDiv.className = 'message user';
+      userDiv.textContent = userMessage;
+      chatBox.appendChild(userDiv);
+
+      // Bot response
+      const botDiv = document.createElement('div');
+      botDiv.className = 'message bot';
+      botDiv.textContent = getBotResponse(userMessage);
+      chatBox.appendChild(botDiv);
+
+      chatBox.scrollTop = chatBox.scrollHeight;
+      input.value = '';
+    }
+
+    function getBotResponse(input) {
+      input = input.toLowerCase();
+
+      // Basic greetings
+      if (input.includes('hello') || input.includes('hi')) {
+        return 'Hello there! 😊 Ask me some GK questions.';
+      }
+      if (input.includes('how are you')) {
+        return 'I’m just a bot, but I’m doing great! 😄';
+      }
+
+      // Time and date
+      if (input.includes('time')) {
+        return 'The current time is ' + new Date().toLocaleTimeString();
+      }
+      if (input.includes('date')) {
+        return 'Today’s date is ' + new Date().toLocaleDateString();
+      }
+
+      // GK Questions
+      if (input.includes('prime minister of india')) {
+        return 'The Prime Minister of India is Narendra Modi.';
+      }
+      if (input.includes('capital of india')) {
+        return 'The capital of India is New Delhi.';
+      }
+      if (input.includes('capital of france')) {
+        return 'The capital of France is Paris.';
+      }
+      if (input.includes('who invented the light bulb')) {
+        return 'Thomas Edison is credited with inventing the light bulb.';
+      }
+      if (input.includes('largest planet')) {
+        return 'The largest planet in our solar system is Jupiter.';
+      }
+      if (input.includes('smallest country')) {
+        return 'The smallest country in the world is Vatican City.';
+      }
+      if (input.includes('tallest mountain')) {
+        return 'The tallest mountain in the world is Mount Everest.';
+      }
+      if (input.includes('longest river')) {
+        return 'The longest river in the world is the Nile River.';
+      }
+      if (input.includes('who discovered gravity')) {
+        return 'Sir Isaac Newton discovered gravity.';
+      }
+      if (input.includes('fastest animal')) {
+        return 'The fastest land animal is the cheetah.';
+      }
+      if (input.includes('who wrote the ramayana')) {
+        return 'The Ramayana was written by Maharishi Valmiki.';
+      }
+
+      // Fallback
+      if (input.includes('bye')) {
+        return 'Goodbye! 👋 Have a great day!';
+      }
+      return "I'm not sure about that one. Try asking another GK question!";
+    }
+  </script>
+</body>
+</html>
